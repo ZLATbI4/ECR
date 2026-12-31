@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="268" height="52" viewBox="0 0 268 52" role="img" aria-labelledby="title">
+  <title id="title">Download the latest DMG for Mac</title>
+  <defs>
+    <linearGradient id="blue" x2="0" y2="1">
+      <stop stop-color="#126EE5"/>
+      <stop offset="1" stop-color="#0954C0"/>
+    </linearGradient>
+  </defs>
+  <rect width="268" height="52" rx="14" fill="url(#blue)"/>
+  <path d="M30 15v15m-6-6 6 6 6-6M20 31v3a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-3" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="white" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-weight="600">
+    <text x="51" y="32" font-size="17">Download for Mac</text>
+    <rect x="205" y="14" width="49" height="24" rx="7" fill-opacity=".19"/>
+    <text x="229.5" y="30.5" font-size="12" text-anchor="middle" letter-spacing=".6">DMG</text>
+  </g>
+</svg>

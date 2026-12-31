@@ -1,10 +1,19 @@
+<p align="center">
+  <a href="https://github.com/ZLATbI4/ECR/releases/latest/download/Engine-Control-Room-arm64.dmg"><img src="docs/images/Download.svg" width="268" alt="Download the latest Engine Control Room DMG for Mac"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/ZLATbI4/ECR/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/ZLATbI4/ECR?label=Release&amp;color=1671d9&amp;logo=github"></a>
+  <a href="https://github.com/ZLATbI4/ECR/actions/workflows/ci.yml"><img alt="CI on main" src="https://github.com/ZLATbI4/ECR/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <img alt="macOS 26 or later" src="https://img.shields.io/badge/macOS-26%2B-52647a?logo=apple">
+  <img alt="Apple Silicon" src="https://img.shields.io/badge/Apple-Silicon-7055bc">
+  <a href="#build-locally"><img alt="Swift 6.4" src="https://img.shields.io/badge/Swift-6.4-d74722?logo=swift&amp;logoColor=white"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/License-MIT-087f70"></a>
+</p>
+
 <h1 align="center">
   <img src="docs/images/Overview.png" width="100%" alt="Engine Control Room for Mac — Network, Memory and Sensors in the menu bar">
 </h1>
-
-<p align="center">
-  <strong>Apple Silicon · macOS 26+</strong> &nbsp; · &nbsp; SwiftUI &nbsp; · &nbsp; Local history &nbsp; · &nbsp; MIT
-</p>
 
 **Engine Control Room** puts live network speeds, memory usage and temperature in your Mac’s menu bar. Click a reading to see what changed. Hover over a metric to explore up to 30 days of local history. ECR runs without a Dock icon or an account.
 

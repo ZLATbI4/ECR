@@ -54,6 +54,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd "$RUNNER_TEMP"
-          gh release create "$GITHUB_REF_NAME" "$DMG" SHA256SUMS.txt \
+          # Keep the README download URL stable across releases.
+          cp "$DMG" Engine-Control-Room-arm64.dmg
+          shasum -a 256 Engine-Control-Room-arm64.dmg >> SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" "$DMG" Engine-Control-Room-arm64.dmg SHA256SUMS.txt \
             --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes \
             --title "Engine Control Room $GITHUB_REF_NAME"
