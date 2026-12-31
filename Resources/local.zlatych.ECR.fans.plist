@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>Label</key><string>local.zlatych.ECR.fans</string>
+  <key>BundleProgram</key><string>Contents/MacOS/ECRBoost</string>
+  <key>MachServices</key><dict><key>local.zlatych.ECR.fans</key><true/></dict>
+  <key>AssociatedBundleIdentifiers</key><array><string>local.zlatych.ECR</string></array>
+</dict></plist>

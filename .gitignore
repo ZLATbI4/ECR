@@ -1,0 +1,59 @@
+# SwiftPM, Xcode and local builds
+.build/
+.swiftpm/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.xcarchive/
+*.dSYM/
+*.app/
+*.dmg
+*.pkg
+*.zip
+*.tar.gz
+
+# Editor and system files
+.DS_Store
+.idea/
+.vscode/
+__pycache__/
+*.py[cod]
+
+# Local task notes and evidence
+/.codex/
+/.agents/local/
+/Behavior.md
+/QA/Runs/
+/QA/Exploration/
+/docs/plan.md
+/docs/local/
+/research/
+/docs/research/
+
+# Diagnostics and local data
+/captures/
+/logs/
+/*.png
+/*.mov
+/*.mp4
+*.xcresult/
+*.trace/
+*.profraw
+*.profdata
+*.memgraph
+*.crash
+*.ips
+*.log
+*.backup
+history.plist
+
+# Local configuration and signing material
+.env
+.env.*
+!.env.example
+*.cer
+*.p8
+*.p12
+*.pem
+*.key
+*.provisionprofile
