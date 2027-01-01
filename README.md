@@ -40,15 +40,25 @@
 | **⌘2 · Memory** | Compare wired and compressed memory with swap usage and the largest apps. |
 | **⌘3 · Sensors** | Check CPU and GPU temperatures, fan speeds and battery health. Pause on a sensor for its history. |
 
-<img src="docs/images/Controls.png" width="100%" alt="Settings with Fahrenheit and a one-second update interval alongside Fans in the Iris theme">
+<img src="docs/images/Controls.png" width="100%" alt="Settings with optional update checks and notifications alongside Fans in the Iris theme">
 
 [Settings](docs/images/Settings.png) and [Fans](docs/images/Fans.png) use the Iris tint here. Compare the same readings in [Celsius](docs/images/Sensors.png) and [Fahrenheit](docs/images/Fahrenheit.png). All screenshots use simulated readings, processes and addresses.
+
+## App updates
+
+Right-click a menu bar reading and choose **Check for Updates…** in [Settings](docs/images/Settings.png). The first version with this feature must be installed manually. Copy the app to Applications before updating.
+
+- **Check GitHub daily** adds a blue dot to Settings when an update is ready for review.
+- **Notify me about new versions** asks macOS for permission to show one reminder per build. Click the notification to review the release.
+- **Download and install on quit** lets Sparkle stage an update and install it when ECR exits. Leave this off to review each installation first.
+
+All three options start off. Updates require the same Apple signing team as the installed app. A local build signed by a different team cannot upgrade directly to the public release. Return fan control to System Controlled before switching builds.
 
 For automated builds, see [GitHub releases and signing setup](docs/releases.md).
 
 ## Build locally
 
-You’ll need an Apple silicon Mac running macOS 26 or later and Xcode with Swift 6.4. Open [Package.swift](Package.swift) in Xcode or run the commands below from the project root. The package has no external dependencies.
+You’ll need an Apple silicon Mac running macOS 26 or later and Xcode with Swift 6.4. Open [Package.swift](Package.swift) in Xcode or run the commands below from the project root. SwiftPM downloads the pinned [Sparkle](https://github.com/sparkle-project/Sparkle) framework on the first build and verifies its checksum.
 
 ```sh
 ./test.sh

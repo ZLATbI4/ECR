@@ -217,6 +217,7 @@ struct Metric: Equatable, Identifiable {
   private var ipTask: Task<Void, Never>?
   var refreshingIP: Bool { ipTask != nil }
   var notice = ""
+  let updates = Updates()
   let fans: Fans
   var cache = CacheAction()
   @ObservationIgnored var rebuild: (() -> Void)?
@@ -257,9 +258,11 @@ struct Metric: Equatable, Identifiable {
       do { try await Task.sleep(for: .milliseconds(50)) } catch { return false }
     }
     guard !fans.busy else { return false }
+    var consecutive = 0
     for _ in 0..<5 {
       let modes = isolated ? snapshot.thermal : await sampler.fanModes(single: fans.single)
-      if fans.automatic(modes) { return true }
+      consecutive = fans.automatic(modes) ? consecutive + 1 : 0
+      if consecutive == 3 { return true }
       do { try await Task.sleep(for: .milliseconds(120)) } catch { return false }
     }
     return false

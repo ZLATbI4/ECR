@@ -41,6 +41,7 @@ case "$1" in
     ECR_OUTPUT_DIR="$stage" ECR_SIGN_IDENTITY="$identity" ECR_DISTRIBUTION=1 ./build.sh
     app="$stage/Engine Control Room.app"
     python3 QA/check_minimum_macos.py "$app"
+    plutil -extract ECRSigningTeam raw "$app/Contents/Info.plist" > "$RUNNER_TEMP/team.txt"
     ln -s /Applications "$stage/Applications"
     hdiutil create -volname "Engine Control Room" -srcfolder "$stage" -format UDZO "$image"
     codesign --sign "$identity" --timestamp --identifier local.zlatych.ECR.dmg "$image"

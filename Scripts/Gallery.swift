@@ -57,7 +57,7 @@ for hero in [true, false] {
     label("Choose a tint, tune transparency", 294, 30)
     label("and pick your menu bar readings.", 252, 30)
     label("Fan controls are optional.", 145, 28, accent)
-    panel("Settings", 694, 62, 320)
+    panel("Settings", 694, 34, 320)
     panel("Fans", 1052, 100, 300)
   }
   NSGraphicsContext.current = nil

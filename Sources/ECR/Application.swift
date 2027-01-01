@@ -135,6 +135,7 @@ import SwiftUI
     #if DEBUG
       testing = CommandLine.arguments.contains("--panels")
     #endif
+    if !testing { model.updates.start() }
     model.rebuild = { [weak self] in self?.refresh() }
     model.navigate = { [weak self] module, settings in
       self?.open(module ?? .sensors, settings: settings)
@@ -241,10 +242,10 @@ import SwiftUI
         alert.informativeText = "Check cooling and any other fan controllers before quitting."
         alert.addButton(withTitle: "Retry")
         alert.addButton(withTitle: "Cancel Quit")
-        alert.addButton(withTitle: "Quit Anyway")
+        if !model.updates.installing { alert.addButton(withTitle: "Quit Anyway") }
         let choice = alert.runModal()
         if choice == .alertFirstButtonReturn { continue }
-        if choice != .alertThirdButtonReturn {
+        if choice != .alertThirdButtonReturn || model.updates.installing {
           model.fans.cancelQuit()
           waitingForFans = false
           return
@@ -440,7 +441,7 @@ import SwiftUI
   }
 
   static func size(_ module: Module, settings: Bool, hardware: Monitor? = nil) -> CGSize {
-    if settings { return CGSize(width: 350, height: 488) }
+    if settings { return CGSize(width: 350, height: 620) }
     switch module {
     case .sensors:
       var height: CGFloat = 650

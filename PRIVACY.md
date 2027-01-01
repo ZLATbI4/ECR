@@ -1,6 +1,6 @@
 # Engine Control Room privacy policy
 
-Effective December 31, 2026
+Effective January 1, 2027
 
 Engine Control Room (ECR) runs on your Mac without an account. ECR does not send analytics, advertising data or crash reports to the developer.
 
@@ -18,6 +18,12 @@ ECR reads network interface counters, addresses, process activity, memory, tempe
 External lookup is off by default. If enabled, the Network panel requests your public IP and country from [country.is](https://country.is/) over HTTPS. The provider receives your public IP and standard connection metadata. Its handling of requests is outside ECR’s control. ECR uses an ephemeral session and does not attach monitoring history or process lists. Manual refresh bypasses the five-minute interval.
 
 Turn off **Public IP and country via country.is** in Settings to stop future lookups.
+
+## Optional application updates
+
+A manual check or an enabled daily check contacts GitHub Releases and its delivery servers over HTTPS through Sparkle. These requests expose your IP address, app version and standard connection metadata. ECR does not attach sensor data, process lists or history. Sparkle system profiling is off. Downloads occur when you choose an update or enable installation on quit.
+
+Settings lets you disable future checks and optional macOS reminders. ECR stores the last check date and the build last announced on this Mac. Disabling automatic checks also disables future automatic downloads. An already staged update may still install on exit.
 
 ## Your choices
 

@@ -96,6 +96,11 @@
         Self.size(.memory, settings: false), "CacheStatus", folder)
       model.cache.message = ""
       model.options.transparency = 1
+      if let data = try? Data(contentsOf: URL(filePath: "Resources/Info.plist")),
+        let info = try? PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any]
+      {
+        model.updates.version = info["CFBundleShortVersionString"] as? String
+      }
       await measure(
         PanelView(module: .memory, settings: true).environment(model),
         Self.size(.memory, settings: true), "Settings", folder

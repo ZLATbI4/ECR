@@ -22,6 +22,13 @@ timestamp=--timestamp=none
 if [[ ${ECR_DISTRIBUTION:-0} == 1 ]]; then
   timestamp=--timestamp
 fi
+framework="$app/Frameworks/Sparkle.framework"
+mkdir -p "$app/Frameworks"
+ditto "$bin/Sparkle.framework" "$framework"
+cp .build/pack/artifacts/*/Sparkle/LICENSE "$app/Resources/Sparkle-LICENSE.txt"
+for target in "$framework"/XPCServices/*.xpc "$framework/Autoupdate" "$framework/Updater.app" "$framework"; do
+  codesign --force --options runtime "$timestamp" --sign "$identity" "$target"
+done
 codesign --force --options runtime "$timestamp" --identifier local.zlatych.ECR.fans --sign "$identity" "$app/MacOS/ECRBoost"
 team=$(codesign -dv --verbose=4 "$app/MacOS/ECRBoost" 2>&1 | awk -F= '/^TeamIdentifier=/ {print $2}')
 [[ "$team" =~ '^[A-Z0-9]{10}$' ]] || exit 1

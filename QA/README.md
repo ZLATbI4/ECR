@@ -4,7 +4,7 @@ Start with the [acceptance map](../docs/requirements.md), [agent guide](../AGENT
 
 The [worked example](#worked-example) shows how to reproduce a regression. The [record workflow](#records-and-verification) covers creating a case, filing a defect and verifying the fix. All commands run from the project root.
 
-Next available TC is TC-0028. Next available BUG is BUG-0016.
+Next available TC is TC-0029. Next available BUG is BUG-0016.
 
 ## Run the native suite
 

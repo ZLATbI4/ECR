@@ -49,6 +49,22 @@ jobs:
           APPLE_API_ISSUER_ID: ${{ secrets.APPLE_API_ISSUER_ID }}
         run: ./Scripts/release.sh notarize
 
+      - name: Prepare release notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes="docs/releases/$GITHUB_REF_NAME.md"
+          if [[ -s "$notes" ]]; then
+            cp "$notes" "$RUNNER_TEMP/notes.txt"
+          else
+            gh api "repos/$GITHUB_REPOSITORY/releases/generate-notes" -f tag_name="$GITHUB_REF_NAME" --jq .body > "$RUNNER_TEMP/notes.txt"
+          fi
+
+      - name: Sign update and feed
+        env:
+          SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
+        run: python3 Scripts/appcast.py .build/pack/artifacts/*/Sparkle/bin/sign_update
+
       - name: Publish verified assets
         env:
           GH_TOKEN: ${{ github.token }}
@@ -57,6 +73,6 @@ jobs:
           # Keep the README download URL stable across releases.
           cp "$DMG" Engine-Control-Room-arm64.dmg
           shasum -a 256 Engine-Control-Room-arm64.dmg >> SHA256SUMS.txt
-          gh release create "$GITHUB_REF_NAME" "$DMG" Engine-Control-Room-arm64.dmg SHA256SUMS.txt \
-            --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes \
+          gh release create "$GITHUB_REF_NAME" "$DMG" Engine-Control-Room-arm64.dmg SHA256SUMS.txt appcast.xml \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --notes-file notes.txt \
             --title "Engine Control Room $GITHUB_REF_NAME"

@@ -75,7 +75,13 @@ struct PanelView: View {
             model.navigate?(module, true)
           } label: {
             Image(systemName: "gearshape.fill")
-          }.help("Settings")
+              .overlay(alignment: .topTrailing) {
+                if model.updates.available != nil {
+                  Circle().fill(.cyan).frame(width: 7, height: 7).offset(x: 3, y: -2)
+                }
+              }
+          }.accessibilityLabel(model.updates.available == nil ? "Settings" : "Settings, update available")
+            .help("Settings")
         }.font(.system(size: 15, weight: .medium)).buttonStyle(.plain).padding(.horizontal, 20)
           .frame(height: 32)
           .background(.white.opacity(0.07), in: Capsule())

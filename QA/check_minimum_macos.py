@@ -14,6 +14,18 @@ for key, expected in {"LSMinimumSystemVersion":"26.0", "CFBundleExecutable":"ECR
                       "CFBundleDisplayName":"Engine Control Room"}.items():
     if info.get(key) != expected:
         sys.exit(f"{key} expected {expected}, got {info.get(key)}")
+framework = contents / "Frameworks/Sparkle.framework"
+if not (contents / "Resources/Sparkle-LICENSE.txt").is_file():
+    sys.exit("Missing Sparkle license")
+for target in (framework, framework / "Autoupdate", framework / "Updater.app",
+               framework / "XPCServices/Downloader.xpc", framework / "XPCServices/Installer.xpc"):
+    requirement = f'anchor apple generic and certificate leaf[subject.OU] = "{info["ECRSigningTeam"]}"'
+    subprocess.run(["codesign", "--verify", "--strict", "-R=" + requirement, target], check=True)
+if (info.get("SUEnableAutomaticChecks") is not False or not info.get("SUPublicEDKey")
+        or not info.get("SURequireSignedFeed") or not info.get("SUVerifyUpdateBeforeExtraction")
+        or not info.get("SURequireFeedBundleIdentifier") or info.get("SUSignedFeedFailureExpirationInterval") != 0):
+    sys.exit("Unexpected Sparkle trust or consent settings")
+print("Sparkle signatures, license and update defaults verified")
 service = "local.zlatych.ECR.fans"
 with (contents / "Library/LaunchDaemons" / (service + ".plist")).open("rb") as f:
     daemon = plistlib.load(f)

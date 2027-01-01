@@ -95,6 +95,8 @@ struct Preferences: View {
         } catch { model.notice = error.localizedDescription }
       }
       if !model.notice.isEmpty { Text(model.notice).font(.caption).foregroundStyle(.orange) }
+      Divider()
+      UpdatePreferences(updates: model.updates)
       HStack {
         Button("Done") { model.navigate?(model.current ?? .sensors, false) }
           .buttonStyle(PanelActionStyle())

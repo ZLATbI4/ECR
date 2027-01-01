@@ -53,12 +53,15 @@ Use one history file for all charts. Apply a rolling 30-day limit to all chart t
 
 Run native tests on each push. Publish a [GitHub release](releases.md) only for a matching version tag after tests, Developer ID verification of both binaries, signed DMG notarization, stapling and Gatekeeper assessment. Include a checksum of the final image.
 
+Offer manual update checks and opt-in daily checks, notifications and installation on quit. Show scheduled updates in Settings even without notification permission. Limit system reminders to one per build. Require a signed, bundle-bound Sparkle feed, matching team and signed image. Block update termination if joint fan recovery cannot be confirmed.
+
 Keep controls reachable with the keyboard and on scaled displays. Show one fan selection separately from live mode. Keep System reset available during overrides and confirm automatic mode on every controlled fan for three consecutive joint polls. Report the affected side on mode or target write failure. Withhold the System checkmark while recovery is unresolved. Accept verified zero automatic targets within valid sensor conditions. Enforce the manual minimum and preserve higher system targets per fan. Prioritize reset over queued changes and ignore outdated replies. Run overrides without a duration picker or session timer. Keep Sensors and Fans open after System reset. Confirm the mode in place, keep errors visible and allow immediate reselection. Show one slider per controllable fan within its validated limits. Moving one enters Custom and preserves any other target. Keep unsupported controls hidden. Require one-time service approval. Switch presets in one click without another authorization prompt. Make each fan row a continuous full-width button with hover and press feedback. Keep Fans open while the pointer travels diagonally across sensors toward its buttons. Cancel pending dismissal on mouse-down. Resume chart hover when the pointer settles on a sensor. Apply Custom on release or after keyboard adjustments settle. Authenticate both XPC peers and restore on disconnect. Guard fan control, report recovery failures and package both binaries for macOS 26+.
 
 - [TC-0016](../QA/TestCases/integrations/TC-0016.md) Fan refusal and rollback
 - [TC-0017](../QA/TestCases/accessibility/TC-0017.md) VoiceOver labels and keyboard dismissal
 - [TC-0018](../QA/TestCases/integrations/TC-0018.md) Candidate identity and minimum OS
 - [TC-0019](../QA/TestCases/interactions/TC-0019.md) Panel placement across displays
+- [TC-0028](../QA/TestCases/integrations/TC-0028.md) Signed application updates
 
 ## Layout and lifecycle
 
