@@ -11,9 +11,11 @@ import ServiceManagement
     case custom = "Custom"
   }
 
-  private static let name = "local.zlatych.ECR.fans"
+  private static let name = Bundle.main.infoDictionary?["ECRFanService"] as? String
   private let isolated: Bool
-  private var service: SMAppService { .daemon(plistName: Self.name + ".plist") }
+  private var service: SMAppService? {
+    Self.name.map { .daemon(plistName: $0 + ".plist") }
+  }
   private(set) var enabled = false
   private(set) var needsApproval = false
   private(set) var profile = Profile.system
@@ -97,14 +99,14 @@ import ServiceManagement
 
   func refresh() {
     guard !isolated else { return }
-    let status = service.status
+    let status = service?.status
     if enabled && status != .enabled && busy { stop() }
     enabled = status == .enabled
     needsApproval = status == .requiresApproval
   }
 
   func setup() {
-    guard !isolated else { return }
+    guard !isolated, let service else { return }
     refresh()
     if !enabled && !needsApproval {
       do { try service.register() } catch {
@@ -335,12 +337,12 @@ import ServiceManagement
 
   private func remote() -> ECRFanService? {
     if connection == nil {
-      guard !isolated, let team = Bundle.main.infoDictionary?["ECRSigningTeam"] as? String else {
+      guard !isolated, let name = Self.name, let team = Bundle.main.infoDictionary?["ECRSigningTeam"] as? String else {
         return nil
       }
-      let link = NSXPCConnection(machServiceName: Self.name, options: .privileged)
+      let link = NSXPCConnection(machServiceName: name, options: .privileged)
       link.setCodeSigningRequirement(
-        "anchor apple generic and identifier \"\(Self.name)\" and certificate leaf[subject.OU] = \"\(team)\""
+        "anchor apple generic and identifier \"\(name)\" and certificate leaf[subject.OU] = \"\(team)\""
       )
       attach(link)
     }
