@@ -27,6 +27,15 @@ if (info.get("SUEnableAutomaticChecks") is not False or not info.get("SUPublicED
     sys.exit("Unexpected Sparkle trust or consent settings")
 print("Sparkle signatures, license and update defaults verified")
 service = "local.zlatych.ECR.fans"
+helper = contents / "MacOS/ECRBoost"
+signature = subprocess.check_output(["codesign", "-dv", "--verbose=4", str(helper)],
+                                    stderr=subprocess.STDOUT, text=True)
+channel = "distribution" if "Authority=Developer ID Application:" in signature else "development"
+service += f".{info['ECRSigningTeam']}.{channel}"
+directory = contents / "Library/LaunchDaemons"
+if (info.get("ECRFanService") != service or
+        {p.name for p in directory.glob("local.zlatych.ECR.fans*.plist")} != {service + ".plist"}):
+    sys.exit("Unexpected fan service identity or stale launch daemon")
 with (contents / "Library/LaunchDaemons" / (service + ".plist")).open("rb") as f:
     daemon = plistlib.load(f)
 if (daemon.get("Label") != service or daemon.get("MachServices") != {service: True}

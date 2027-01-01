@@ -7,7 +7,6 @@ bin=$(swift build --scratch-path .build/pack -debug-info-format none -c release 
 bundle="${ECR_OUTPUT_DIR:-$PWD}/Engine Control Room.app"
 app="$bundle/Contents"
 mkdir -p "$app/Library/LaunchDaemons"
-cp Resources/local.zlatych.ECR.fans.plist "$app/Library/LaunchDaemons/"
 mkdir -p "$app/MacOS" "$app/Resources"
 cp Resources/ECR.icns "$app/Resources/ECR.icns"
 cp Resources/Info.plist "$app/Info.plist"
@@ -29,10 +28,12 @@ cp .build/pack/artifacts/*/Sparkle/LICENSE "$app/Resources/Sparkle-LICENSE.txt"
 for target in "$framework"/XPCServices/*.xpc "$framework/Autoupdate" "$framework/Updater.app" "$framework"; do
   codesign --force --options runtime "$timestamp" --sign "$identity" "$target"
 done
-codesign --force --options runtime "$timestamp" --identifier local.zlatych.ECR.fans --sign "$identity" "$app/MacOS/ECRBoost"
-team=$(codesign -dv --verbose=4 "$app/MacOS/ECRBoost" 2>&1 | awk -F= '/^TeamIdentifier=/ {print $2}')
-[[ "$team" =~ '^[A-Z0-9]{10}$' ]] || exit 1
-plutil -replace ECRSigningTeam -string "$team" "$app/Info.plist"
+# Namespace the final helper signature and registration by the actual signer.
+helper="$app/MacOS/ECRBoost"
+codesign --force --options runtime --timestamp=none --sign "$identity" "$helper"
+service=$(codesign -dv --verbose=4 "$helper" 2>&1 | python3 Scripts/fan_service.py "$app")
+team=$(plutil -extract ECRSigningTeam raw "$app/Info.plist")
+codesign --force --options runtime "$timestamp" --identifier "$service" --sign "$identity" "$helper"
 codesign --force --options runtime "$timestamp" --sign "$identity" "$bundle"
 for target in "$bundle" "$app/MacOS/ECRBoost"; do
   codesign --verify --deep --strict -R="anchor apple generic and certificate leaf[subject.OU] = \"$team\"" "$target"

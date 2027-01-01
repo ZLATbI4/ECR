@@ -4,7 +4,7 @@ Start with the [acceptance map](../docs/requirements.md), [agent guide](../AGENT
 
 The [worked example](#worked-example) shows how to reproduce a regression. The [record workflow](#records-and-verification) covers creating a case, filing a defect and verifying the fix. All commands run from the project root.
 
-Next available TC is TC-0029. Next available BUG is BUG-0016.
+Next available TC is TC-0029. Next available BUG is BUG-0017.
 
 ## Run the native suite
 
@@ -93,6 +93,7 @@ Review [TC-0018](TestCases/integrations/TC-0018.md), outstanding reports and the
 
 ## Open defects
 
+- [BUG-0016](Bugs/integrations/BUG-0016.md) Fan service disconnects after switching signing teams
 - [BUG-0013](Bugs/performance/BUG-0013.md) Resident growth across repeated detail visits
 - [BUG-0012](Bugs/performance/BUG-0012.md) Sensor sweep hesitation during pointer travel
 - [BUG-0009](Bugs/integrations/BUG-0009.md) High returns error 11 with asymmetric fan speeds

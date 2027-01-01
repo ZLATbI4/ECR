@@ -18,11 +18,13 @@ int main(void) {
         if (SecCodeCopySelf(kSecCSDefaultFlags,&code) ||
             SecCodeCopySigningInformation(code,kSecCSSigningInformation,&info)) return 2;
         CFRelease(code);
-        NSString *team=CFBridgingRelease(info)[(__bridge NSString *)kSecCodeInfoTeamIdentifier];
-        if (!team.length) return 2;
+        NSDictionary *signature=CFBridgingRelease(info);
+        NSString *team=signature[(__bridge NSString *)kSecCodeInfoTeamIdentifier];
+        NSString *name=signature[(__bridge NSString *)kSecCodeInfoIdentifier];
+        if (!team.length || !name.length) return 2;
         static NSXPCListener *listener;
         static Delegate *delegate;
-        listener=[[NSXPCListener alloc] initWithMachServiceName:@"local.zlatych.ECR.fans"];
+        listener=[[NSXPCListener alloc] initWithMachServiceName:name];
         [listener setConnectionCodeSigningRequirement:[NSString stringWithFormat:
             @"anchor apple generic and identifier \"local.zlatych.ECR\" and certificate leaf[subject.OU] = \"%@\"",team]];
         delegate=[Delegate new];

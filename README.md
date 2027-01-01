@@ -116,6 +116,8 @@ Keep other controllers in system mode. Avoid overrides when cooling or sensor re
 <details>
 <summary>How the privileged helper works</summary>
 
+After upgrading from a build with the older fan service or switching signing teams, choose **Sensors → Fans → Enable Fan Control…** and approve the new background service if prompted. Updates with the same team and signing type reuse this registration.
+
 ECR registers the bundled ECRBoost launch daemon on request through `SMAppService`. To disable it, return to **System Controlled** first, then use Login Items & Extensions.
 
 The app and service check each other’s Apple signing team and identifiers. Only the console user’s signed client can open a session. The service accepts numeric profile parameters, heartbeat and reset over XPC. It validates the fan count, supported model and target ranges, refuses an occupied controller and keeps the initial system targets as a lower bound for the session.
